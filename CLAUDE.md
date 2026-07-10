@@ -33,3 +33,17 @@
 - Owner/Manager entries are exempt from late/early-out enforcement (invariant 6) **and** self-approve their own flagged entries (invariant 11's exception) — no external reviewer needed for their own records. This only matters once the backlog "Owner/Manager self-attendance tracking" epic is built.
 - All timestamps stored UTC; every Account carries an IANA timezone. Never compute "business date" or "late/early" in server-local time — always via the owning Account's timezone.
 - Late/early-out flags are computed once (at clock-out or approval) and stored — never recalculated retroactively if Working Hours config changes later (invariant 12).
+
+## Agent skills
+
+### Issue tracker
+
+Issues/stories are not tracked externally — this repo builds from a fixed spec via `BUILD_STATUS.md`'s story table and `docs/design/07-epic-map.md`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Canonical five-role vocabulary recorded but currently unused — no external issue intake channel exists for this repo. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context repo, but domain knowledge lives in `docs/design/00-07` rather than `CONTEXT.md`/`docs/adr/`. See `docs/agents/domain.md`.
