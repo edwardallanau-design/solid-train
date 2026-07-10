@@ -11,14 +11,16 @@
 ### Story 1 — Account creation & role-based login/logout
 
 **Context anchor.** Epic: Core Attendance Capture & Visibility · Bounded context: Auth & Accounts · Follow patterns in `04-architecture.md` (layered ownership) and `06b-engineering-decisions.md` §8 (authorization placement).
-**Vertical slice.** An Owner can create a Manager or Staff account (name, email, password, role, IANA timezone). A Manager can create a Staff account. Any account can log in with email/password and log out, with a session persisted via Auth.js.
+**Vertical slice.** An Owner can create a Manager or Staff account (name, email, password, role, IANA timezone); a Manager can create a Staff account only. Owner/Manager can also reset a Manager/Staff account's password (same authorization matrix as creation) and view a list of accounts within their visibility scope. Any account can log in with email/password and log out, landing on a minimal per-role placeholder route (`/staff`, `/manager`, `/owner`) that proves the session/redirect machinery works ahead of the real feature UI (Stories 3/5/6). The first Owner account(s) are bootstrapped via a one-time seed script run outside the normal request boundary — Owner accounts are never created through the app itself.
 **Acceptance criteria.**
-- AC-1: Owner creates an account with role Manager or Staff + IANA timezone; that account can then log in.
+- AC-1: Owner creates an account with role Manager or Staff (never Owner — Owner accounts only ever come from the seed script) + IANA timezone; that account can then log in and land on its role's placeholder route.
 - AC-2: Manager creates a Staff account; Manager cannot create an Owner or Manager account (server-enforced, not just hidden in the UI).
 - AC-3: Staff cannot create any account (server-enforced).
-- AC-4: Valid credentials establish a session; invalid credentials are rejected with a generic error (no user enumeration).
-- AC-5: Logout destroys the session; protected routes redirect to login afterward.
-**Scope boundary — do NOT touch.** Working Hours config, Attendance Entry, calendar UI.
+- AC-4: Valid credentials establish a session; invalid credentials are rejected with a generic error (no user enumeration). Email is globally unique across all roles; creating an account with a taken email is rejected with `CONFLICT`. Brute-force/rate-limiting on login is explicitly out of scope for MVP (accepted gap at this scale).
+- AC-5: Logout destroys the session; protected routes redirect to login afterward. Sessions are JWT-based (Auth.js Credentials-provider constraint) — logout clears the cookie but does not server-side-revoke the token before its expiry.
+- AC-6: Owner resets a Manager or Staff account's password; Manager resets a Staff account's password only — server-enforced identically to creation rights. The resetter sets the new password directly, same as creation.
+- AC-7: Owner/Manager can view a list of accounts scoped to what they can create/reset (Owner sees Manager + Staff, not other Owners; Manager sees Staff only) — supports AC-2/AC-6, no attendance data involved.
+**Scope boundary — do NOT touch.** Working Hours config, Attendance Entry, calendar UI. Also explicitly deferred: account deactivation/offboarding (see Backlog), Owner account creation through the app (seed-script only), any password-reset delivery mechanism beyond the resetter typing the value directly (no email/SMS integration — none exists per Artifact 01 non-goals).
 **Fits one window?** Yes.
 
 ### Story 2 — Working Hours configuration (Staff role)
@@ -93,6 +95,7 @@
 - **Native mobile app** — dedicated mobile experience beyond the responsive web app.
 - **Scheduling** — planned shift assignment, compared against actual attendance (Artifact 00/01 non-goal, v1).
 - **Nested management hierarchy** — arbitrary-depth org chart beyond the fixed 3 roles (Artifact 00 Area 2's deferred extension).
+- **Account deactivation/offboarding** — disable or remove an Account when someone leaves the organization; no `active`/`disabled` state exists on Account today, and Story 1 has no admin action for it. Deferred because Story 1 ships with a fixed, small set of known accounts and no urgent offboarding need yet; raised during Story 1's design-scan (see `BUILD_STATUS.md`).
 
 ## Rough sequence / dependencies
 

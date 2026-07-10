@@ -10,7 +10,7 @@
 
 | # | Story | Status | Plan | Commit |
 |---|-------|--------|------|--------|
-| 1 | Account creation & role-based login/logout | ⬜ not started | — | — |
+| 1 | Account creation & role-based login/logout | ⬜ not started | [story-1-accounts-auth.md](docs/plans/story-1-accounts-auth.md) | — |
 | 2 | Working Hours configuration (Staff role) | ⬜ not started | — | — |
 | 3 | Staff clock in / clock out | ⬜ not started | — | — |
 | 4 | Auto-close and flag missing clock-outs | ⬜ not started | — | — |
