@@ -25,4 +25,4 @@
 
 | Date | Change | Why it wasn't a story | Commit |
 |------|--------|------------------------|--------|
-| — | — | — | — |
+| 2026-07-10 | Dockerized the app for local dev (`Dockerfile`, `app`/`migrate` services in `docker-compose.yml`, `output: "standalone"`) | Dev-convenience infra, not a product feature. Local-only per ADR-004 (`04-architecture.md`) — Vercel/Neon remain the deployed target, unchanged | de49e36 |
