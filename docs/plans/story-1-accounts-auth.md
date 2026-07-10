@@ -45,13 +45,13 @@ Also `settled-upstream`, unchanged: Auth.js/Credentials/bcrypt (ADR-003); `requi
 
 **Blocked by:** Ticket 1 (needs the Account schema and session/role helpers).
 
-- [ ] Owner creates a Manager or Staff account; Owner-creates-Owner is not offered/rejected (AC-1)
-- [ ] Manager creates a Staff account; Manager creating Owner/Manager is rejected server-side (AC-2)
-- [ ] Staff cannot create any account — server-enforced (AC-3)
-- [ ] Email uniqueness enforced globally across all roles; collision rejected with `CONFLICT` (`EmailAlreadyExistsError`)
-- [ ] Password minimum length (8 characters) enforced server-side; violation rejected with `INVALID_INPUT`
-- [ ] IANA timezone selected from `Intl.supportedValuesOf('timeZone')`, re-validated server-side
-- [ ] A newly created account can log in immediately with the password set at creation
+- [x] Owner creates a Manager or Staff account; Owner-creates-Owner is not offered/rejected (AC-1)
+- [x] Manager creates a Staff account; Manager creating Owner/Manager is rejected server-side (AC-2)
+- [x] Staff cannot create any account — server-enforced (AC-3)
+- [x] Email uniqueness enforced globally across all roles; collision rejected with `CONFLICT` (`AccountEmailExistsError`)
+- [x] Password minimum length (8 characters) enforced server-side; violation rejected with `INVALID_INPUT`
+- [x] IANA timezone selected from `Intl.supportedValuesOf('timeZone')`, re-validated server-side
+- [x] A newly created account can log in immediately with the password set at creation
 
 ## Ticket 3 — Account list/directory
 
@@ -59,9 +59,9 @@ Also `settled-upstream`, unchanged: Auth.js/Credentials/bcrypt (ADR-003); `requi
 
 **Blocked by:** Ticket 2 (needs multiple accounts and the established authorization matrix to scope against).
 
-- [ ] Owner's account list shows Manager + Staff accounts, excludes other Owners (AC-7)
-- [ ] Manager's account list shows Staff accounts only (AC-7)
-- [ ] Staff has no access to any account list — server-enforced
+- [x] Owner's account list shows Manager + Staff accounts, excludes other Owners (AC-7)
+- [x] Manager's account list shows Staff accounts only (AC-7)
+- [x] Staff has no access to any account list — server-enforced
 
 ## Ticket 4 — Password reset
 
@@ -69,7 +69,7 @@ Also `settled-upstream`, unchanged: Auth.js/Credentials/bcrypt (ADR-003); `requi
 
 **Blocked by:** Ticket 3 (the reset flow needs the account list to pick a target — typing a target's email by hand doesn't hold up in practice).
 
-- [ ] Owner resets a Manager or Staff account's password (AC-6)
-- [ ] Manager resets a Staff account's password only — server-enforced identically to creation rights (AC-6)
-- [ ] Target account is selected from the account list (Ticket 3), not typed free-form
-- [ ] New password is typed directly by the resetter, minimum 8 characters, same validation as creation
+- [x] Owner resets a Manager or Staff account's password (AC-6)
+- [x] Manager resets a Staff account's password only — server-enforced identically to creation rights (AC-6)
+- [x] Target account is selected from the account list (Ticket 3), not typed free-form
+- [x] New password is typed directly by the resetter, minimum 8 characters, same validation as creation

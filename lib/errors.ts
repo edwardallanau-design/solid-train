@@ -23,3 +23,27 @@ export class InvalidCredentialsError extends ValidationError {
     super("Invalid email or password.");
   }
 }
+
+export class AccountEmailExistsError extends ConflictError {
+  constructor() {
+    super("An account with this email already exists.");
+  }
+}
+
+export class AccountPasswordTooShortError extends ValidationError {
+  constructor() {
+    super("Password must be at least 8 characters.");
+  }
+}
+
+export class AccountInvalidTimezoneError extends ValidationError {
+  constructor() {
+    super("Invalid timezone.");
+  }
+}
+
+export class AccountInvalidRoleError extends ValidationError {
+  constructor() {
+    super("Invalid role.");
+  }
+}

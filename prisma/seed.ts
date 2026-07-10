@@ -1,6 +1,6 @@
 import "dotenv/config";
-import bcrypt from "bcryptjs";
 import { prisma } from "../lib/db/client";
+import { hashPassword } from "../lib/password";
 
 async function main() {
   const email = process.env.SEED_OWNER_EMAIL;
@@ -20,7 +20,7 @@ async function main() {
     return;
   }
 
-  const passwordHash = await bcrypt.hash(password, 10);
+  const passwordHash = await hashPassword(password);
 
   const owner = await prisma.account.create({
     data: { name, email, role: "OWNER", timezone, passwordHash },

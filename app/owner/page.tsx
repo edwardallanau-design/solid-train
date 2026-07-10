@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { requireRole } from "@/lib/authz";
 import { LogoutButton } from "@/app/logout-button";
 
@@ -11,6 +12,9 @@ export default async function OwnerPage() {
         <LogoutButton />
       </div>
       <p>Signed in as {session?.user?.name}.</p>
+      <Link href="/accounts" className="underline">
+        Manage accounts
+      </Link>
     </div>
   );
 }

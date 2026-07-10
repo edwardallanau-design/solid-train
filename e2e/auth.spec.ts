@@ -61,3 +61,65 @@ test("invalid credentials show a generic error", async ({ page }) => {
   await expect(page.getByText("Invalid email or password.")).toBeVisible();
   await expect(page).toHaveURL(/\/login$/);
 });
+
+test.describe("account management", () => {
+  const managerEmail = "e2e-new-manager@example.com";
+
+  test.afterEach(async () => {
+    await withClient(async (client) => {
+      await client.query(`DELETE FROM "Account" WHERE email = $1`, [managerEmail]);
+    });
+  });
+
+  test("Owner creates a Manager, who immediately logs in, and Owner resets their password", async ({
+    page,
+  }) => {
+    await page.goto("/login");
+    await page.getByLabel("Email").fill(email);
+    await page.getByLabel("Password").fill(password);
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page).toHaveURL(/\/owner$/);
+
+    await page.getByRole("link", { name: "Manage accounts" }).click();
+    await expect(page).toHaveURL(/\/accounts$/);
+
+    await page.getByRole("link", { name: "New account" }).click();
+    await page.getByLabel("Name", { exact: true }).fill("New Manager");
+    await page.getByLabel("Email", { exact: true }).fill(managerEmail);
+    await page.getByLabel("Password", { exact: true }).fill("first-password");
+    await page.getByLabel("Role", { exact: true }).selectOption("MANAGER");
+    await page.getByLabel("Timezone", { exact: true }).selectOption("America/New_York");
+    await page.getByRole("button", { name: "Create account" }).click();
+
+    await expect(page).toHaveURL(/\/accounts$/);
+    await expect(page.getByText(managerEmail)).toBeVisible();
+
+    await page.getByRole("button", { name: "Log out" }).click();
+    await expect(page).toHaveURL(/\/login$/);
+
+    await page.getByLabel("Email").fill(managerEmail);
+    await page.getByLabel("Password").fill("first-password");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page).toHaveURL(/\/manager$/);
+
+    await page.getByRole("button", { name: "Log out" }).click();
+    await expect(page).toHaveURL(/\/login$/);
+
+    await page.getByLabel("Email").fill(email);
+    await page.getByLabel("Password").fill(password);
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page).toHaveURL(/\/owner$/);
+
+    await page.getByRole("link", { name: "Manage accounts" }).click();
+    await page.getByRole("link", { name: "Reset password" }).click();
+    await page.getByLabel("New password").fill("second-password");
+    await page.getByRole("button", { name: "Reset password" }).click();
+    await expect(page).toHaveURL(/\/accounts$/);
+
+    await page.getByRole("button", { name: "Log out" }).click();
+    await page.getByLabel("Email").fill(managerEmail);
+    await page.getByLabel("Password").fill("second-password");
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page).toHaveURL(/\/manager$/);
+  });
+});
