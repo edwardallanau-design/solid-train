@@ -32,12 +32,12 @@ Also `settled-upstream`, unchanged: Auth.js/Credentials/bcrypt (ADR-003); `requi
 
 **Blocked by:** None — can start immediately.
 
-- [ ] Account table (id, name, email, role, IANA timezone, password hash) migrated
-- [ ] Seed script creates the first Owner(s), run outside the app's request boundary
-- [ ] Valid credentials establish a session; invalid credentials get a generic, non-enumerating error (AC-4, partial)
-- [ ] Login redirects to the account's role-specific placeholder route (`/staff`, `/manager`, `/owner`)
-- [ ] Logout destroys the session (clears the cookie); protected routes redirect to login afterward (AC-5)
-- [ ] Session is JWT-based, ~7-day expiry, no server-side revocation on logout (accepted trade-off)
+- [x] Account table (id, name, email, role, IANA timezone, password hash) migrated
+- [x] Seed script creates the first Owner(s), run outside the app's request boundary
+- [x] Valid credentials establish a session; invalid credentials get a generic, non-enumerating error (AC-4, partial)
+- [x] Login redirects to the account's role-specific placeholder route (`/staff`, `/manager`, `/owner`)
+- [x] Logout destroys the session (clears the cookie); protected routes redirect to login afterward (AC-5)
+- [x] Session is JWT-based, ~7-day expiry, no server-side revocation on logout (accepted trade-off)
 
 ## Ticket 2 — Account creation (Owner→Manager/Staff, Manager→Staff)
 
