@@ -34,7 +34,7 @@ services:
       - "3000:3000"
     environment:
       DATABASE_URL: postgresql://attendance:attendance@postgres:5432/attendance?schema=public
-      AUTH_SECRET: ${AUTH_SECRET:-dev-only-secret-change-me}
+      AUTH_SECRET: "${AUTH_SECRET:?Set a real AUTH_SECRET in .env - generate one with: node -e \"console.log(require('crypto').randomBytes(32).toString('base64'))\"}"
       AUTH_TRUST_HOST: "true"
     depends_on:
       postgres:
