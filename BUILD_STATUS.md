@@ -10,7 +10,7 @@
 
 | # | Story | Status | Plan | Commit |
 |---|-------|--------|------|--------|
-| 1 | Account creation & role-based login/logout | ✅ done (4/4 tickets) | [story-1-accounts-auth.md](docs/plans/story-1-accounts-auth.md) | c420f9e (T1), c19e6c6 (T2-4) |
+| 1 | Account creation & role-based login/logout | ✅ done (4/4 tickets) | [story-1-accounts-auth.md](docs/plans/story-1-accounts-auth.md) | c420f9e (T1), 45016a9 (T2-4) |
 | 2 | Working Hours configuration (Staff role) | ⬜ not started | — | — |
 | 3 | Staff clock in / clock out | ⬜ not started | — | — |
 | 4 | Auto-close and flag missing clock-outs | ⬜ not started | — | — |
